@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EigenKoers | Motivatie- en mindsetcoaching</title>
+<meta name="description" content="EigenKoers: motivatie- en mindsetcoaching op maat voor scholen, bedrijven, particulieren en gemeenten. Meetbaar, herhaalbaar en AVG-proof.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#293F50; --ink-d:#1F3140; --sand:#DCCBB4; --paper:#F8F6F1; --slate:#829BA5; --white:#FFFFFF;
+  --text:#293F50; --muted:#5F6E79; --line:#E3DED4; --label:#5E7A87;
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--white);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-weight:700;line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5vw,62px)}
+h2{font-size:clamp(30px,3.4vw,44px)}
+h3{font-size:22px}
+.label{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--label);margin-bottom:16px;display:block}
+.lead{font-size:19px;color:var(--muted);max-width:640px}
+section{padding:100px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 28px;font:600 15px var(--font);transition:.2s;border:1.5px solid transparent;cursor:pointer;letter-spacing:.01em}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:var(--ink-d)}
+.btn-sand{background:var(--sand);color:var(--ink)}.btn-sand:hover{background:#fff}
+.btn-line{border-color:currentColor}.btn-line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-line-light{border-color:rgba(255,255,255,.6);color:#fff}.btn-line-light:hover{background:#fff;color:var(--ink)}
+.arrow{width:16px;height:16px;flex:none;transition:.2s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:var(--ink);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.logo b{font-weight:700;color:var(--sand)}
+.nav ul{display:flex;gap:36px;list-style:none;font-size:15px;font-weight:500}
+.nav ul a{color:rgba(255,255,255,.8);transition:.2s}.nav ul a:hover{color:var(--sand)}
+.nav .btn{padding:12px 22px}
+.burger{display:none;background:none;border:0;cursor:pointer;color:#fff}
+
+/* HERO */
+.hero{position:relative;min-height:640px;display:flex;align-items:center;color:#fff;padding:0;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;inset:0;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(31,49,64,.94) 0%,rgba(41,63,80,.82) 45%,rgba(41,63,80,.25) 100%)}
+.hero .wrap{width:100%;padding-top:90px;padding-bottom:150px}
+.hero .label{color:var(--sand)}
+.hero h1{max-width:700px}
+.hero p{font-size:20px;color:rgba(255,255,255,.82);max-width:560px;margin:24px 0 40px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ENTRY BAR */
+.entry{position:relative;z-index:2;margin-top:-90px}
+.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;box-shadow:0 30px 60px -30px rgba(31,49,64,.35)}
+.entry a{padding:30px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:.2s;position:relative}
+.entry a:last-child{border-right:0}
+.entry a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:.3s}
+.entry a:hover::after{transform:scaleX(1)}
+.entry small{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.entry strong{font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.entry span{font-size:14px;color:var(--muted)}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end}
+.facts-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:70px}
+.facts-row div{padding:30px 28px 0 0}
+.facts-row b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.2;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
+.facts-row span{display:block;line-height:1.45}
+.facts-row span{font-size:15px;color:var(--muted)}
+
+/* PROGRAMMA'S */
+.programs{background:var(--paper)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:50px;flex-wrap:wrap}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:20px 8px;font:600 16px var(--font);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:.2s;text-align:left}
+.tab small{display:block;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:2px}
+.tab.active,.tab:hover{color:var(--ink)}
+.tab.active{border-color:var(--ink)}
+.panel{display:none;grid-template-columns:1fr 1fr;background:#fff}
+.panel.active{display:grid}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel-media{position:relative;min-height:100%}
+.panel-media img{position:absolute;inset:0}
+.panel-media .tagline{position:absolute;left:0;bottom:0;right:0;padding:60px 32px 28px;background:linear-gradient(0deg,rgba(31,49,64,.92),transparent);color:#fff;font-size:16px;font-weight:500}
+.panel-body{padding:48px 48px 44px}
+.panel-body h3{font-size:30px;margin-bottom:12px}
+.panel-body>p{color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);margin:28px 0 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:16px 16px 16px 0}
+.meta dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);font-weight:600}
+.meta dd{font-weight:600;font-size:15px;margin-top:2px}
+.themes-h{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);font-weight:600;margin-top:20px}
+.sessions{list-style:none}
+.sessions li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sessions li:last-child{border-bottom:0}
+.sessions li::before{content:"";width:12px;height:1.5px;background:var(--slate);margin-top:12px}
+.sessions h4{font-size:16px;font-weight:600;letter-spacing:0}
+.sessions p{font-size:14.5px;color:var(--muted)}
+.result{margin-top:18px;padding:18px 20px;background:var(--paper);font-size:14.5px;color:var(--muted);border-left:3px solid var(--ink)}
+.result b{color:var(--ink)}
+
+/* METHODE */
+.method-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:3px solid var(--ink)}
+.step{padding:32px 32px 0 0}
+.step .num{font-size:13px;font-weight:700;color:var(--slate);letter-spacing:.12em;margin-bottom:14px}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{font-size:15.5px;color:var(--muted)}
+
+/* GEMEENTEN */
+.special{background:var(--ink);color:#fff;padding:0}
+.special-grid{display:grid;grid-template-columns:5fr 7fr}
+.special-media{position:relative;min-height:560px}
+.special-media img{position:absolute;inset:0}
+.special-body{padding:90px 70px}
+.special .label{color:var(--sand)}
+.special h2{margin-bottom:18px}
+.special-body>p{color:rgba(255,255,255,.75);max-width:560px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:40px 0 28px;padding-top:28px;border-top:1px solid rgba(255,255,255,.15)}
+.track h3{font-size:20px;margin-bottom:4px}
+.tracks.one{grid-template-columns:1fr}
+.tracks.one ul{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px}
+.track small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--sand);margin-bottom:14px;font-weight:600}
+.track ul{list-style:none;font-size:15px;color:rgba(255,255,255,.8);display:flex;flex-direction:column;gap:8px}
+.track li{padding-left:20px;position:relative}
+.track li::before{content:"";position:absolute;left:0;top:12px;width:10px;height:1.5px;background:var(--sand)}
+.disclaimer{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:32px;max-width:620px}
+
+/* INTAKE */
+.intake-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.istep{padding:40px 36px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.istep:last-child{border-right:0}
+.istep .num{font-size:13px;font-weight:700;color:var(--slate);letter-spacing:.12em;margin-bottom:18px}
+.istep h3{font-size:22px;margin-bottom:12px}
+.istep p{color:var(--muted);font-size:15.5px;flex:1}
+.istep.feat{background:var(--ink);color:#fff}
+.istep.feat .num{color:var(--sand)}
+.istep.feat p{color:rgba(255,255,255,.75);margin-bottom:28px}
+.fine{margin-top:22px;font-size:14px;color:var(--muted)}
+
+/* CONTACT */
+.contact{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px}
+.cinfo{margin-top:40px;border-top:1px solid var(--line)}
+.cinfo div{display:grid;grid-template-columns:120px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cinfo dt{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--label);font-weight:600;padding-top:3px}
+.quick{background:#fff;padding:28px;margin-top:32px;display:grid;gap:16px;border-top:3px solid var(--ink)}
+.quick .btn{width:100%}
+.promise{margin-top:32px;display:flex;flex-direction:column;gap:10px;font-size:15px;color:var(--muted)}
+.promise span{padding-left:24px;position:relative}
+.promise span::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+form{background:#fff;padding:44px;display:grid;gap:18px;border-top:3px solid var(--ink)}
+form h3{font-size:24px;margin-bottom:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row>*,.contact-grid>*,.intro>*,.panel>*,.special-grid>*{min-width:0}
+label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
+input,select,textarea{width:100%;min-width:0;font:16px var(--font);padding:13px 14px;border:1px solid #CFC8BB;background:#fff;color:var(--ink);transition:.2s;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px rgba(130,155,165,.3)}
+textarea{min-height:110px;resize:vertical}
+.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13px;color:var(--muted)}
+.check input{margin-top:3px;-webkit-appearance:auto;appearance:auto;width:16px;height:16px;padding:0;flex:none}
+form .btn{width:100%}
+.sent{display:none;background:#E6EEF1;color:var(--ink);padding:14px;font-size:15px}
+
+/* BOEKEN */
+.book-modal{position:fixed;inset:0;z-index:100;background:rgba(31,49,64,.75);display:none;align-items:center;justify-content:center;padding:24px}
+.book-modal.open{display:flex}
+.book-box{background:#fff;width:100%;max-width:980px;height:min(760px,90vh);display:flex;flex-direction:column;border-top:3px solid var(--ink)}
+.book-top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.book-top strong{font-size:17px}
+.book-close{background:none;border:0;font:600 26px/1 var(--font);color:var(--ink);cursor:pointer;padding:4px 8px}
+.book-box iframe{flex:1;border:0;width:100%}
+body.no-scroll{overflow:hidden}
+.demo-badge{display:inline-block;margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--sand);color:var(--ink);padding:3px 8px;vertical-align:middle}
+.cal{flex:1;display:grid;grid-template-columns:280px 1fr;min-height:0}
+.cal-info{padding:32px 28px;border-right:1px solid var(--line);background:var(--paper)}
+.cal-info h3{font-size:24px;margin-bottom:16px}
+.cal-info ul{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;margin-bottom:18px}
+.cal-info li{padding-left:22px;position:relative}
+.cal-info li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:6px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg)}
+.cal-info p{font-size:14px;color:var(--muted)}
+.cal-picked{margin-top:22px;font-weight:600;font-size:15px}
+.cal-picked:not(:empty){padding:14px 16px;background:#fff;border-left:3px solid var(--ink)}
+.cal-main{padding:28px 32px;overflow:auto}
+.cal-grid-wrap{display:grid;grid-template-columns:1fr 200px;gap:32px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-head strong{font-size:17px;text-transform:capitalize}
+.cal-head button{background:none;border:1px solid var(--line);width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--ink)}
+.cal-head button:disabled{opacity:.3;cursor:default}
+.cal-dow,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-dow span{font-size:12px;font-weight:600;color:var(--label);text-transform:uppercase;padding:6px 0}
+.cal-days button,.cal-days span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font:500 15px var(--font);border:0;background:none;color:#B5BCC2}
+.cal-days button{background:#EEF2F4;color:var(--ink);cursor:pointer;font-weight:600;transition:.15s}
+.cal-days button:hover{background:var(--slate);color:#fff}
+.cal-days button.sel{background:var(--ink);color:#fff}
+.cal-times-h{font-weight:600;margin-bottom:12px;font-size:15px}
+#calSlots{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto}
+#calSlots button{padding:12px;border:1.5px solid var(--slate);background:#fff;color:var(--ink);font:600 15px var(--font);cursor:pointer;transition:.15s}
+#calSlots button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+#calSlots p{font-size:14px;color:var(--muted)}
+.cal-form{display:grid;gap:16px;max-width:560px}
+.cal-form h3{font-size:22px}
+.cal-back{background:none;border:0;font:600 14px var(--font);color:var(--label);cursor:pointer;justify-self:start;padding:0}
+.cal-done{max-width:480px;padding-top:30px}
+.cal-check{width:56px;height:56px;background:var(--ink);position:relative;margin-bottom:22px}
+.cal-check::after{content:"";position:absolute;left:19px;top:16px;width:18px;height:10px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
+.cal-done h3{font-size:26px;margin-bottom:12px}
+.cal-done p{color:var(--muted);margin-bottom:12px}
+.cal-demo-note{font-size:13px;background:var(--paper);padding:10px 14px;margin:18px 0 24px!important}
+@media (max-width:820px){
+  .cal{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;overflow:auto}
+  .cal-info{border-right:0;border-bottom:1px solid var(--line);padding:22px}
+  .cal-info p,.cal-info ul{display:none}
+  .cal-info h3{margin-bottom:0;font-size:20px}
+  .cal-grid-wrap{grid-template-columns:1fr}
+  .cal-main{padding:20px;overflow:visible}
+  .book-modal{padding:0}.book-box{height:100%;max-height:none}
+}
+
+
+footer{background:var(--ink-d);color:rgba(255,255,255,.6);padding:64px 0 36px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{color:#fff;margin-bottom:14px}
+footer h4{color:#fff;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+footer a:hover{color:var(--sand)}
+.fbot{display:flex;justify-content:space-between;padding-top:26px;flex-wrap:wrap;gap:10px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .intro,.panel.active,.special-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .panel.active{gap:0}
+  .panel-media{min-height:280px}
+  .special-media{min-height:300px}
+  .special-body{padding:64px 32px}
+  .entry-grid,.facts-row,.method-grid{grid-template-columns:1fr 1fr}
+  .intake-grid{grid-template-columns:1fr}.istep{border-right:0;border-bottom:1px solid var(--line)}
+  .entry a:nth-child(2){border-right:0}.entry a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .nav ul,.nav>.btn{display:none}
+  .burger{display:block}
+  .nav.open ul{display:flex;flex-direction:column;position:absolute;top:80px;left:0;right:0;background:var(--ink);padding:24px 32px;gap:18px}
+  section{padding:80px 0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 22px}
+  .entry-grid,.method-grid,.row,.fgrid,.tracks,.meta,.tracks.one ul{grid-template-columns:1fr}
+  .entry a{border-right:0;border-bottom:1px solid var(--line)}
+  .tabs{grid-template-columns:1fr 1fr}
+  .panel-body{padding:32px 24px}
+  .hero{min-height:560px}
+  form{padding:28px}
+}
+@media (max-width:640px){
+  section{padding:60px 0}
+  .head{margin-bottom:32px}
+  .lead{font-size:17px}
+  h2{font-size:28px}
+  .hero{min-height:0}
+  .hero .wrap{padding-top:48px;padding-bottom:110px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:17px;margin:16px 0 26px}
+  .hero-ctas{flex-direction:column}
+  .hero-ctas .btn{width:100%}
+  .entry{margin-top:-70px}
+  .entry-grid{grid-template-columns:1fr 1fr}
+  .entry a{padding:18px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .entry a:nth-child(odd){border-right:1px solid var(--line)}
+  .entry a:nth-child(n+3){border-bottom:0}
+  .entry span{display:none}
+  .entry strong{font-size:16px}
+  .entry small{font-size:11px}
+  .intro{gap:20px}
+  .facts-row{margin-top:36px}
+  .facts-row div{padding:20px 12px 0 0}
+  .tab{padding:14px 6px;font-size:15px}
+  .panel-media{min-height:220px}
+  .panel-media .tagline{padding:40px 20px 18px;font-size:14px}
+  .panel-body{padding:28px 20px}
+  .panel-body h3{font-size:24px}
+  .meta{margin:20px 0 4px}
+  .meta div{padding:10px 0}
+  .method-grid{margin-top:32px}
+  .step{padding:22px 0 0}
+  .special-media{min-height:200px}
+  .special-body{padding:48px 22px}
+  .tracks{gap:24px;margin:28px 0 22px}
+  .istep{padding:26px 22px}
+  .contact-grid{gap:32px}
+  .quick{padding:22px}
+  form{padding:24px 22px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:28px}
+  .fgrid>div:first-child{grid-column:1/-1}
+  .fbot{flex-direction:column}
+  .nav{height:68px}
+  .nav.open ul{top:68px}
+  .logo{font-size:20px}
+}
+section{scroll-margin-top:72px}
+@media (max-width:1000px){.nav.open ul a{display:block;font-size:18px;padding:8px 0;color:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a href="#" class="logo" aria-label="EigenKoers home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="2"/><path d="M27 13 L22 22 L13 27 L18 18 Z" fill="#DCCBB4"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg>
+      <span>Eigen<b>Koers</b></span>
+    </a>
+    <ul>
+      <li><a href="#programmas">Programma's</a></li>
+      <li><a href="#methode">Werkwijze</a></li>
+      <li><a href="#gemeenten">Herstel</a></li>
+      <li><a href="#intake">Intake</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-sand js-book">Plan intakegesprek</a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="https://images.unsplash.com/photo-1507537362848-9c7e70b7b5c1?w=2000&q=80&auto=format&fit=crop" alt="Coach in gesprek met een deelnemer">
+  <div class="wrap">
+    <span class="label">Motivatie- en mindsetcoaching</span>
+    <h1>Verandering begint bij mindset, niet bij omstandigheden.</h1>
+    <p>Coaching op maat waarmee jongeren, professionals en particulieren grip krijgen op hun eigen toekomst. Jij bent de regisseur van je eigen leven. Wij helpen je de koers te bepalen.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-sand js-book">Plan een intakegesprek <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a href="#programmas" class="btn btn-line-light">Bekijk de programma's</a>
+    </div>
+  </div>
+</section>
+
+<!-- ENTRY -->
+<div class="entry">
+  <div class="wrap">
+    <nav class="entry-grid" aria-label="Kies je doelgroep">
+      <a href="#programmas" data-tab="persoonlijk"><small>Particulieren</small><strong>Persoonlijk <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></strong><span>Meer richting en voldoening</span></a>
+      <a href="#programmas" data-tab="junior"><small>Onderwijs</small><strong>Junior <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></strong><span>Van voortgezet onderwijs tot universiteit</span></a>
+      <a href="#programmas" data-tab="leadership"><small>Bedrijven</small><strong>Professional <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></strong><span>Het beste uit je medewerkers halen</span></a>
+      <a href="#programmas" data-tab="herstel"><small>Gemeenten</small><strong>Herstel <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></strong><span>Voor gedupeerden toeslagenaffaire</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section>
+  <div class="wrap">
+    <div class="intro reveal">
+      <div>
+        <span class="label">Over EigenKoers</span>
+        <h2>Coaching die past bij wie je bent en waar je staat.</h2>
+      </div>
+      <p class="lead">Een klas vraagt iets anders dan een team op de werkvloer, en een particulier iets anders dan een jongere die vastloopt. Daarom heeft elke doelgroep een eigen aanpak. De precieze invulling bepalen we samen in het intakegesprek.</p>
+    </div>
+    <div class="facts-row reveal">
+      <div><b>Maatwerk</b><span>Afgestemd na de intake</span></div>
+      <div><b>12 – 65 jaar</b><span>Van scholier tot professional</span></div>
+      <div><b>Resultaatgericht</b><span>Heldere doelen vooraf</span></div>
+      <div><b>AVG-proof</b><span>Ingericht voor onderwijs en overheid</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMA'S -->
+<section class="programs" id="programmas">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="label">Programma's</span>
+        <h2>Vier programma's, altijd op maat.</h2>
+      </div>
+      <p class="lead">Of je nu voor jezelf meer richting zoekt, als scholier of student je koers wilt bepalen, het beste uit je team wilt halen of na de toeslagenaffaire een nieuwe start wilt maken: je verdient begeleiding die bij jou past. De precieze invulling bepalen we samen in een kosteloos intakegesprek.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="persoonlijk"><small>Particulieren</small>Persoonlijk</button>
+      <button class="tab" data-tab="junior"><small>Onderwijs</small>Junior</button>
+      <button class="tab" data-tab="leadership"><small>Bedrijven</small>Professional</button>
+      <button class="tab" data-tab="herstel"><small>Gemeenten</small>Herstel</button>
+    </div>
+
+    <div class="panel" id="p-junior">
+      <div class="panel-media"><img loading="lazy" src="https://images.unsplash.com/photo-1581726707445-75cbe4efc586?w=1200&q=80&auto=format&fit=crop" alt="Leerling in de klas"><div class="tagline">“Wij komen niet praten over problemen, maar bouwen aan motivatie.”</div></div>
+      <div class="panel-body">
+        <h3>EigenKoers Junior</h3>
+        <p>Scholieren en studenten ontdekken hun eigen motivatie en toekomstbeeld en worden weerbaarder tegen negatieve groepsdruk en verkeerde voorbeelden. Voor voortgezet onderwijs, mbo, hbo en universiteit. Interactief, weinig theorie, veel oefening.</p>
+        <dl class="meta"><div><dt>Doelgroep</dt><dd>Scholieren en studenten</dd></div><div><dt>Vorm</dt><dd>Op school of instelling, in groepen</dd></div></dl>
+        <p class="themes-h">Waar het om draait</p>
+        <ul class="sessions"><li><div><h4>Motivatie en een eigen toekomstbeeld</h4></div></li><li><div><h4>Weerbaarheid tegen groepsdruk en verkeerde invloeden</h4></div></li><li><div><h4>Van droom naar een haalbaar doel</h4></div></li></ul>
+        <a href="#contact" class="btn btn-line js-book" style="margin-top:28px">Plan een intakegesprek</a>
+      </div>
+    </div>
+
+    <div class="panel" id="p-leadership">
+      <div class="panel-media"><img loading="lazy" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80&auto=format&fit=crop" alt="Leidinggevende in overleg met team"><div class="tagline">“Mindset is te trainen, en de snelste weg naar meer resultaat.”</div></div>
+      <div class="panel-body">
+        <h3>EigenKoers Professional</h3>
+        <p>Voor bedrijven die het beste uit hun mensen willen halen. Door een positieve mindset te ontwikkelen groeien medewerkers en leidinggevenden in motivatie, eigenaarschap en de kwaliteit van hun werk. Coaching gecombineerd met praktijkopdrachten op de werkvloer.</p>
+        <dl class="meta"><div><dt>Doelgroep</dt><dd>Medewerkers en leidinggevenden</dd></div><div><dt>Vorm</dt><dd>Individueel of in teams</dd></div></dl>
+        <p class="themes-h">Waar het om draait</p>
+        <ul class="sessions"><li><div><h4>Een positieve, resultaatgerichte mindset</h4></div></li><li><div><h4>Meer motivatie en eigenaarschap</h4></div></li><li><div><h4>Betere kwaliteit van werk, als team</h4></div></li></ul>
+        <a href="#contact" class="btn btn-line js-book" style="margin-top:28px">Plan een intakegesprek</a>
+      </div>
+    </div>
+
+    <div class="panel active" id="p-persoonlijk">
+      <div class="panel-media"><img loading="lazy" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1200&q=80&auto=format&fit=crop" alt="Persoonlijk coachgesprek"><div class="tagline">“Je hebt maar één leven. Wij helpen je het ook echt te leven.”</div></div>
+      <div class="panel-body">
+        <h3>EigenKoers Persoonlijk</h3>
+        <p>Vanuit mindset werken aan een leven dat aansluit bij wat jij echt belangrijk vindt, in werk, relaties, gezondheid en persoonlijke groei.</p>
+        <dl class="meta"><div><dt>Doelgroep</dt><dd>12 tot 65 jaar</dd></div><div><dt>Vorm</dt><dd>1-op-1, fysiek of online</dd></div></dl>
+        <p class="themes-h">Waar het om draait</p>
+        <ul class="sessions"><li><div><h4>Helder krijgen waar je nu staat</h4></div></li><li><div><h4>Loskomen van wat je tegenhoudt</h4></div></li><li><div><h4>Keuzes maken en in beweging komen</h4></div></li></ul>
+        <a href="#contact" class="btn btn-line js-book" style="margin-top:28px">Plan een intakegesprek</a>
+      </div>
+    </div>
+
+    <div class="panel" id="p-herstel">
+      <div class="panel-media"><img loading="lazy" src="https://images.unsplash.com/photo-1494451930944-8998635c2123?w=1200&q=80&auto=format&fit=crop" alt="Ouder en kind dicht bij elkaar"><div class="tagline">“Naast financieel herstel verdien je ook ruimte voor jezelf.”</div></div>
+      <div class="panel-body">
+        <h3>EigenKoers Herstel</h3>
+        <p>Coaching voor gedupeerden van de toeslagenaffaire, in samenwerking met de gemeente. Je werkt aan rust, zelfvertrouwen en een nieuw toekomstperspectief, naast de financiële en praktische ondersteuning die er al is.</p>
+        <dl class="meta"><div><dt>Doelgroep</dt><dd>Gedupeerden toeslagenaffaire</dd></div><div><dt>Vorm</dt><dd>1-op-1, vergoed via de gemeente</dd></div></dl>
+        <p class="themes-h">Waar het om draait</p>
+        <ul class="sessions"><li><div><h4>Rust en ruimte voor jezelf</h4></div></li><li><div><h4>Vertrouwen in eigen kunnen</h4></div></li><li><div><h4>Een nieuw toekomstperspectief</h4></div></li></ul>
+        <div class="hero-ctas" style="margin-top:28px"><a href="#contact" class="btn btn-dark js-book">Plan een intakegesprek</a><a href="#gemeenten" class="btn btn-line">Meer over Herstel</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WERKWIJZE -->
+<section id="methode">
+  <div class="wrap">
+    <div class="head reveal" style="margin-bottom:0">
+      <div>
+        <span class="label">Werkwijze</span>
+        <h2>Waar we voor staan.</h2>
+      </div>
+      <p class="lead">Elke doelgroep krijgt een eigen aanpak. Wat altijd hetzelfde blijft, zijn deze uitgangspunten.</p>
+    </div>
+    <div class="method-grid reveal">
+      <div class="step"><div class="num">01</div><h3>Mindset als vertrekpunt</h3><p>Verandering begint bij hoe je denkt, niet bij je omstandigheden.</p></div>
+      <div class="step"><div class="num">02</div><h3>Persoonlijk en op maat</h3><p>Geen standaardpakket: we kijken naar wie er tegenover ons zit.</p></div>
+      <div class="step"><div class="num">03</div><h3>Concreet resultaat</h3><p>Heldere doelen vooraf, zodat je ziet wat het oplevert.</p></div>
+      <div class="step"><div class="num">04</div><h3>Vertrouwelijk</h3><p>Zorgvuldig met gegevens en met wat er in gesprekken gedeeld wordt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- GEMEENTEN -->
+<section class="special" id="gemeenten">
+  <div class="special-grid">
+    <div class="special-media"><img loading="lazy" src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?w=1200&q=80&auto=format&fit=crop" alt="Vertrouwelijk coachgesprek"></div>
+    <div class="special-body reveal">
+      <span class="label">EigenKoers Herstel · Toeslagenaffaire</span>
+      <h2>Weer grip op je eigen koers.</h2>
+      <p>De toeslagenaffaire heeft veel gezinnen diep geraakt. Naast financieel herstel verdien je ook ruimte voor jezelf. Met EigenKoers Herstel werk je samen met een coach aan rust, zelfvertrouwen en een nieuw toekomstperspectief. In samenwerking met je gemeente, als onderdeel van de brede ondersteuning voor gedupeerden.</p>
+      <div class="tracks">
+        <div class="track">
+          <small>Voor gedupeerden</small>
+          <ul>
+            <li>Kosteloos, vergoed via je gemeente</li>
+            <li>Geen verwijsbrief nodig</li>
+            <li>Onafhankelijk, los van instanties</li>
+            <li>In je eigen tempo, fysiek of online</li>
+          </ul>
+        </div>
+        <div class="track">
+          <small>Voor gemeenten</small>
+          <ul>
+            <li>Past binnen de brede ondersteuning (Wht 2.21)</li>
+            <li>Korte lijnen met de consulent</li>
+            <li>Terugkoppeling alleen met toestemming</li>
+            <li>Per traject of via een raamovereenkomst</li>
+          </ul>
+        </div>
+      </div>
+      <p class="disclaimer">EigenKoers Herstel is coaching, als aanvulling op de financiële en praktische ondersteuning die je al ontvangt. Wat je met je coach bespreekt, blijft tussen jullie.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-sand js-book">Plan een intakegesprek <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        <a href="#contact" class="btn btn-line-light">Ik ben consulent of gemeente</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTAKE -->
+<section id="intake">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <span class="label">Intakegesprek</span>
+        <h2>Eerst kennismaken, dan een voorstel op maat.</h2>
+      </div>
+      <p class="lead">Geen standaardpakket van de plank. In een vrijblijvend online intakegesprek kijken we samen wat er nodig is. Pas daarna bespreken we het traject en de investering.</p>
+    </div>
+    <div class="intake-grid reveal">
+      <div class="istep">
+        <div class="num">STAP 01</div>
+        <h3>Kosteloos online intakegesprek</h3>
+        <p>Een online videogesprek van circa 30 minuten. We bespreken je vraag, de situatie en wat je wilt bereiken.</p>
+      </div>
+      <div class="istep">
+        <div class="num">STAP 02</div>
+        <h3>Voorstel op maat</h3>
+        <p>Je ontvangt een helder voorstel: welk programma past, in welke vorm, met welke planning en tegen welke investering.</p>
+      </div>
+      <div class="istep feat">
+        <div class="num">STAP 03</div>
+        <h3>Start van het traject</h3>
+        <p>Akkoord? Dan gaan we van start. Onderweg en aan het einde kijken we samen terug op wat het traject heeft opgeleverd.</p>
+        <a href="#contact" class="btn btn-sand js-book">Plan je intakegesprek <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+    <p class="fine">Voor scholen, bedrijven en gemeenten maken we na de intake een offerte, desgewenst voor meerdere groepen of als jaarcontract.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="label">Contact</span>
+      <h2>Plan een vrijblijvend online intakegesprek.</h2>
+      <p class="lead" style="margin-top:18px">Kies zelf een moment dat jou uitkomt. In het gesprek bespreken we je vraag en welke aanpak het beste past.</p>
+      <form class="quick" id="quickForm">
+        <label>Naam<input name="naam" autocomplete="name" required></label>
+        <div class="row">
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <label>Telefoon<input type="tel" name="telefoon" autocomplete="tel" required></label>
+        </div>
+        <button class="btn btn-dark" type="submit">Kies een moment in de agenda <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      </form>
+      <div class="promise"><span>Intakegesprek altijd kosteloos</span><span>Altijd online, vanuit je eigen huis</span><span>Vertrouwelijk en AVG-proof</span></div>
+    </div>
+    <form class="reveal" id="form" action="#" method="post">
+      <h3>Eerst een vraag?</h3>
+      <p style="color:var(--muted);font-size:15px;margin-top:-8px">Stuur een bericht, je hoort binnen twee werkdagen van ons.</p>
+      <div class="row">
+        <label>Naam<input name="naam" required></label>
+        <label>Organisatie<input name="organisatie" placeholder="Optioneel"></label>
+      </div>
+      <div class="row">
+        <label>E-mail<input type="email" name="email" required></label>
+        <label>Telefoon<input type="tel" name="telefoon"></label>
+      </div>
+      <label>Ik heb interesse in
+        <select name="programma">
+          <option>EigenKoers Junior (onderwijs)</option>
+          <option>EigenKoers Professional (bedrijven)</option>
+          <option>EigenKoers Persoonlijk (particulier)</option>
+          <option>EigenKoers Herstel (gedupeerden toeslagenaffaire)</option>
+          <option>Weet ik nog niet</option>
+        </select>
+      </label>
+      <label>Bericht<textarea name="bericht"></textarea></label>
+      <label class="check"><input type="checkbox" required> Ik ga akkoord dat EigenKoers mijn gegevens gebruikt om contact met mij op te nemen, volgens de privacyverklaring.</label>
+      <button class="btn btn-dark" type="submit">Verstuur bericht <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      <div class="sent" id="sent">Bedankt! We nemen binnen twee werkdagen contact met je op.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <div class="logo"><span>Eigen<b>Koers</b></span></div>
+        <p>Motivatie- en mindsetcoaching voor scholen, bedrijven, particulieren en gemeenten.</p>
+      </div>
+      <div><h4>Programma's</h4><ul><li><a href="#programmas" data-tab="persoonlijk">Persoonlijk</a></li><li><a href="#programmas" data-tab="junior">Junior</a></li><li><a href="#programmas" data-tab="leadership">Professional</a></li><li><a href="#programmas" data-tab="herstel">Herstel</a></li></ul></div>
+      <div><h4>EigenKoers</h4><ul><li><a href="#methode">Werkwijze</a></li><li><a href="#gemeenten">Herstel</a></li><li><a href="#intake">Intake</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Gegevens</h4><ul><li>[adres]</li><li>[postcode + plaats]</li><li>KVK [nummer]</li><li><a href="#">Privacyverklaring</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> EigenKoers. Alle rechten voorbehouden.</span><span>Op koers naar jouw toekomst</span></div>
+  </div>
+</footer>
+
+<div class="book-modal" id="book" role="dialog" aria-modal="true" aria-label="Intakegesprek boeken">
+  <div class="book-box">
+    <div class="book-top"><strong>Plan je kosteloze online intakegesprek <span class="demo-badge" id="demoBadge">testagenda</span></strong><button class="book-close" aria-label="Sluiten">×</button></div>
+    <iframe title="Agenda" loading="lazy" hidden></iframe>
+    <div class="cal" id="cal">
+      <aside class="cal-info">
+        <span class="label">EigenKoers</span>
+        <h3>Intakegesprek</h3>
+        <ul>
+          <li>30 minuten</li>
+          <li>Kosteloos en vrijblijvend</li>
+          <li>Online via video</li>
+        </ul>
+        <p>We bespreken je vraag en kijken welke aanpak bij jou of je organisatie past.</p>
+        <div class="cal-picked" id="calPicked"></div>
+      </aside>
+      <div class="cal-main">
+        <!-- stap 1: datum + tijd -->
+        <div class="cal-step" id="step1">
+          <div class="cal-grid-wrap">
+            <div class="cal-month">
+              <div class="cal-head"><button type="button" id="calPrev" aria-label="Vorige maand">‹</button><strong id="calTitle"></strong><button type="button" id="calNext" aria-label="Volgende maand">›</button></div>
+              <div class="cal-dow"><span>ma</span><span>di</span><span>wo</span><span>do</span><span>vr</span><span>za</span><span>zo</span></div>
+              <div class="cal-days" id="calDays"></div>
+            </div>
+            <div class="cal-times">
+              <p class="cal-times-h" id="calDayLabel">Kies een datum</p>
+              <div id="calSlots"></div>
+            </div>
+          </div>
+        </div>
+        <!-- stap 2: gegevens -->
+        <form class="cal-step cal-form" id="step2" hidden>
+          <button type="button" class="cal-back" id="calBack">‹ Ander moment kiezen</button>
+          <h3>Je gegevens</h3>
+          <div class="row"><label>Naam<input name="naam" required></label><label>E-mail<input type="email" name="email" required></label></div>
+          <div class="row"><label>Telefoon<input type="tel" name="telefoon" required></label>
+            <label>Ik ben<select name="type"><option>Particulier</option><option>Gedupeerde toeslagenaffaire</option><option>Onderwijsinstelling</option><option>Bedrijf</option><option>Gemeente / ketenpartner</option></select></label></div>
+          <label>Waar wil je het over hebben? <textarea name="vraag" placeholder="Optioneel"></textarea></label>
+          <button class="btn btn-dark" type="submit">Bevestig intakegesprek</button>
+        </form>
+        <!-- stap 3: bevestiging -->
+        <div class="cal-step cal-done" id="step3" hidden>
+          <div class="cal-check"></div>
+          <h3>Je intakegesprek staat gepland</h3>
+          <p id="calDoneText"></p>
+          <p class="cal-demo-note" id="calDemoNote">Let op: dit is een testagenda. Er is nog niets opgeslagen of verstuurd.</p>
+          <button type="button" class="btn btn-line" id="calClose">Sluiten</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+id));
+}
+document.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>openTab(el.dataset.tab)));
+document.querySelectorAll('.nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// formulier: later koppelen aan bv. Netlify Forms / Formspree
+document.getElementById('form').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').style.display='block';e.target.reset();});
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// ===== AGENDA =====
+// Later koppelen: plak hier je boekingslink (Google Agenda-afsprakenschema, Calendly of Cal.com).
+// Zolang dit leeg is, toont de site de ingebouwde TESTagenda (slaat niets op, verstuurt niets).
+const BOOKING_URL = 'https://cal.com/charissa-muntslag-balker-ebioff/online-intakegesprek';
+const modal=document.getElementById('book'), frame=modal.querySelector('iframe'), cal=document.getElementById('cal');
+if(BOOKING_URL){cal.hidden=true;cal.style.display='none';frame.hidden=false;document.getElementById('demoBadge').remove();}
+function openBook(){
+  if(BOOKING_URL){
+    const u=new URL(BOOKING_URL);
+    u.searchParams.set('theme','light');
+    if(typeof prefill!=='undefined' && prefill){
+      if(prefill.naam) u.searchParams.set('name',prefill.naam);
+      if(prefill.email) u.searchParams.set('email',prefill.email);
+      if(prefill.telefoon) u.searchParams.set('attendeePhoneNumber',prefill.telefoon.replace(/^0/,'+31'));
+    }
+    if(frame.src!==u.toString()) frame.src=u.toString();
+  }
+  if(!BOOKING_URL) resetCal();
+  modal.classList.add('open');document.body.classList.add('no-scroll');
+}
+function closeBook(){modal.classList.remove('open');document.body.classList.remove('no-scroll')}
+document.querySelectorAll('.js-book').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openBook();}));
+modal.querySelector('.book-close').addEventListener('click',closeBook);
+modal.addEventListener('click',e=>{if(e.target===modal)closeBook()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeBook()});
+
+// --- testagenda ---
+const $=id=>document.getElementById(id);
+const MAANDEN=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+const DAGEN=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+const today=new Date();today.setHours(0,0,0,0);
+const first=new Date(today);first.setDate(first.getDate()+1);
+const last=new Date(today);last.setDate(last.getDate()+42);
+let view=new Date(first.getFullYear(),first.getMonth(),1), chosenDay=null, chosenTime=null;
+const hash=n=>{n=Math.sin(n)*10000;return n-Math.floor(n)};
+function slotsFor(d){
+  if(d<first||d>last||d.getDay()===0||d.getDay()===6) return [];
+  const out=[],seed=d.getFullYear()*500+d.getMonth()*40+d.getDate();
+  for(let m=9*60;m<=16*60+30;m+=30){ if(hash(seed+m)>0.45) out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')); }
+  return out;
+}
+const fmt=d=>DAGEN[d.getDay()]+' '+d.getDate()+' '+MAANDEN[d.getMonth()];
+function renderMonth(){
+  $('calTitle').textContent=MAANDEN[view.getMonth()]+' '+view.getFullYear();
+  $('calPrev').disabled=view<=new Date(first.getFullYear(),first.getMonth(),1);
+  $('calNext').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+  const days=$('calDays');days.innerHTML='';
+  const offset=(new Date(view.getFullYear(),view.getMonth(),1).getDay()+6)%7;
+  for(let i=0;i<offset;i++) days.appendChild(document.createElement('span'));
+  const n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let i=1;i<=n;i++){
+    const d=new Date(view.getFullYear(),view.getMonth(),i);
+    if(slotsFor(d).length){
+      const b=document.createElement('button');b.type='button';b.textContent=i;
+      if(chosenDay&&+d===+chosenDay) b.classList.add('sel');
+      b.onclick=()=>{chosenDay=d;renderMonth();renderSlots();};
+      days.appendChild(b);
+    } else { const s=document.createElement('span');s.textContent=i;days.appendChild(s); }
+  }
+}
+function renderSlots(){
+  const box=$('calSlots');box.innerHTML='';
+  if(!chosenDay){$('calDayLabel').textContent='Kies een datum';box.innerHTML='<p>Beschikbare dagen zijn gemarkeerd.</p>';return;}
+  $('calDayLabel').textContent=fmt(chosenDay);
+  slotsFor(chosenDay).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{chosenTime=t;showStep(2);};box.appendChild(b);});
+}
+function showStep(n){
+  [1,2,3].forEach(i=>$('step'+i).hidden=i!==n);
+  if(n===2&&prefill){const f=$('step2');['naam','email','telefoon'].forEach(k=>{if(!f[k].value)f[k].value=prefill[k]||''});}
+  $('calPicked').textContent=(n>1&&chosenDay)?fmt(chosenDay)+' om '+chosenTime:'';
+}
+function resetCal(){chosenDay=null;chosenTime=null;view=new Date(first.getFullYear(),first.getMonth(),1);$('step2').reset();showStep(1);renderMonth();renderSlots();}
+$('calPrev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderMonth();};
+$('calNext').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderMonth();};
+$('calBack').onclick=()=>showStep(1);
+$('calClose').onclick=closeBook;
+
+// snelformulier contactblok: gegevens meenemen naar de agenda
+let prefill=null;
+document.getElementById('quickForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  prefill=Object.fromEntries(new FormData(e.target));
+  openBook();
+});
+$('step2').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  $('calDoneText').textContent=`Bedankt ${f.get('naam')}! Je intakegesprek is op ${fmt(chosenDay)} om ${chosenTime}, online via video. Je ontvangt een bevestiging met de link op ${f.get('email')}.`;
+  showStep(3);
+});
+</script>
+</body>
+</html>
